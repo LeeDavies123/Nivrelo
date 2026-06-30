@@ -103,6 +103,11 @@ h1, h2, h3, h4, h5, h6 {
   100% { background-position: 200% center; }
 }
 
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
 /* ── LAYOUT UTILITIES ────────────────────────────────────────────────────── */
 .section-pad {
   padding-top: var(--section-pad);
@@ -227,6 +232,14 @@ h1, h2, h3, h4, h5, h6 {
   height: 1px;
   background: rgba(0, 212, 255, 0.08);
   border: none;
+}
+@media (max-width: 1024px) {
+  .footer-grid { grid-template-columns: 1fr 1fr !important; }
+}
+@media (max-width: 640px) {
+  .footer-grid { grid-template-columns: 1fr !important; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; }
+  footer > div { padding-left: 24px !important; padding-right: 24px !important; }
 }
 
 /* ── REDUCED MOTION ──────────────────────────────────────────────────────── */

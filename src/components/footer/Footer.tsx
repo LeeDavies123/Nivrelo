@@ -211,16 +211,7 @@ export function Footer() {
         </div>
       </div>
 
-      <style jsx global>{`
-        @media (max-width: 1024px) {
-          .footer-grid { grid-template-columns: 1fr 1fr !important; }
-        }
-        @media (max-width: 640px) {
-          .footer-grid { grid-template-columns: 1fr !important; }
-          .footer-bottom { flex-direction: column; align-items: flex-start; }
-          footer > div { padding-left: 24px !important; padding-right: 24px !important; }
-        }
-      `}</style>
+      
     </footer>
   )
 }
