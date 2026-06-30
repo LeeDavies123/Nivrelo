@@ -1,0 +1,239 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── NIVRELO DESIGN TOKENS ─────────────────────────────────────────────────── */
+:root {
+  /* Colours */
+  --color-space-black:    #0A0F1E;
+  --color-space-deep:     #0D1428;
+  --color-cyan:           #00D4FF;
+  --color-cyan-dim:       rgba(0, 212, 255, 0.12);
+  --color-cyan-glow:      rgba(0, 212, 255, 0.35);
+  --color-cyan-glow-lg:   rgba(0, 212, 255, 0.20);
+  --color-purple:         #7C3AED;
+  --color-purple-mid:     #9F67FF;
+  --color-purple-dim:     rgba(124, 58, 237, 0.18);
+  --color-emerald:        #10B981;
+  --color-emerald-bg:     rgba(16, 185, 129, 0.12);
+  --color-white:          #FFFFFF;
+  --color-slate-50:       #F8FAFC;
+  --color-slate-100:      #F4F6FB;
+  --color-slate-200:      #E2E8F0;
+  --color-slate-300:      #CBD5E1;
+  --color-slate-400:      #94A3B8;
+  --color-slate-600:      #475569;
+  --color-slate-700:      #334155;
+  --color-slate-800:      #1E293B;
+  --color-amber:          #F59E0B;
+  --color-red:            #EF4444;
+  --color-stripe-purple:  #635BFF;
+
+  /* Gradients */
+  --gradient-cyan-purple:   linear-gradient(135deg, #00D4FF 0%, #9F67FF 100%);
+  --gradient-purple-cyan:   linear-gradient(135deg, #7C3AED 0%, #00D4FF 100%);
+  --gradient-text:          linear-gradient(135deg, #00D4FF 0%, #9F67FF 65%);
+  --gradient-hero-bg:       linear-gradient(180deg, #0A0F1E 0%, #0D1428 100%);
+
+  /* Typography */
+  --font-display:   var(--font-syne);
+  --font-body:      var(--font-inter);
+  --font-mono:      var(--font-jetbrains);
+
+  /* Spacing */
+  --section-pad:        96px;
+  --section-pad-mobile: 64px;
+  --content-max:        1200px;
+  --nav-height:         72px;
+  --card-radius:        12px;
+  --card-radius-lg:     20px;
+  --border-radius-pill: 999px;
+}
+
+/* ── BASE ────────────────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--color-space-black);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ── TYPOGRAPHY ──────────────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* Gradient text utility */
+.text-gradient {
+  background: var(--gradient-text);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-animate {
+  background: var(--gradient-text);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ── LAYOUT UTILITIES ────────────────────────────────────────────────────── */
+.section-pad {
+  padding-top: var(--section-pad);
+  padding-bottom: var(--section-pad);
+}
+
+.content-wrap {
+  max-width: var(--content-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 48px;
+  padding-right: 48px;
+}
+
+@media (max-width: 768px) {
+  :root { --section-pad: var(--section-pad-mobile); }
+  .content-wrap { padding-left: 24px; padding-right: 24px; }
+}
+
+/* ── SECTION LABEL ───────────────────────────────────────────────────────── */
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-cyan);
+  display: block;
+  margin-bottom: 12px;
+}
+
+/* ── BUTTONS ─────────────────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  background: var(--gradient-cyan-purple);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 15px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 32px var(--color-cyan-glow);
+  white-space: nowrap;
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+  transform: translateY(-2px);
+  box-shadow: 0 0 48px var(--color-cyan-glow);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 28px;
+  background: transparent;
+  color: var(--color-cyan);
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  border: 1.5px solid var(--color-cyan);
+  border-radius: 10px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+  white-space: nowrap;
+}
+
+.btn-ghost:hover {
+  background: var(--color-cyan-dim);
+  transform: translateY(-2px);
+}
+
+/* ── CARDS ───────────────────────────────────────────────────────────────── */
+.card-dark {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: var(--card-radius);
+}
+
+.card-light {
+  background: var(--color-white);
+  border: 1px solid var(--color-slate-200);
+  border-radius: var(--card-radius);
+}
+
+/* ── AGENT CODE PILL ─────────────────────────────────────────────────────── */
+.agent-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--color-purple-dim);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--color-purple-mid);
+}
+
+/* ── SCROLL REVEAL ───────────────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── DIVIDER ─────────────────────────────────────────────────────────────── */
+.divider-cyan {
+  height: 1px;
+  background: rgba(0, 212, 255, 0.08);
+  border: none;
+}
+
+/* ── REDUCED MOTION ──────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
