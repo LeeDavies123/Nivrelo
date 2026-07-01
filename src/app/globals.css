@@ -250,3 +250,25 @@ h1, h2, h3, h4, h5, h6 {
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+.footer-link {
+  transition: color 0.2s;
+}
+.footer-link:hover {
+  color: var(--color-cyan);
+}
+
+.footer-social-link {
+  transition: background 0.2s, border-color 0.2s;
+}
+.footer-social-link:hover {
+  background: rgba(0, 212, 255, 0.12);
+  border-color: var(--color-cyan);
+}
+
+.footer-bottom-link {
+  transition: color 0.2s;
+}
+.footer-bottom-link:hover {
+  color: var(--color-cyan);
+}

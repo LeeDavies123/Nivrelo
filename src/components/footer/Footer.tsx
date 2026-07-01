@@ -1,4 +1,4 @@
-import Link from 'next/link'
+﻿import Link from 'next/link'
 import { NivreloMark } from '@/components/ui/NivreloMark'
 
 const footerLinks = {
@@ -25,7 +25,7 @@ const footerLinks = {
 const socialLinks = [
   { label: 'LinkedIn', href: '#', icon: 'in' },
   { label: 'X',        href: '#', icon: 'X' },
-  { label: 'YouTube',  href: '#', icon: '▶' },
+  { label: 'YouTube',  href: '#', icon: 'â–¶' },
 ]
 
 function FooterCol({ title, links }: { title: string; links: { label: string; href: string }[] }) {
@@ -47,15 +47,13 @@ function FooterCol({ title, links }: { title: string; links: { label: string; hr
           <li key={link.href} style={{ marginBottom: '10px' }}>
             <Link
               href={link.href}
+              className="footer-link"
               style={{
                 fontFamily:     'var(--font-body)',
                 fontSize:       '14px',
                 color:          'var(--color-slate-300)',
                 textDecoration: 'none',
-                transition:     'color 0.2s',
               }}
-              onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-cyan)')}
-              onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-slate-300)')}
             >
               {link.label}
             </Link>
@@ -126,6 +124,7 @@ export function Footer() {
                   href={social.href}
                   aria-label={social.label}
                   title={`${social.label} — coming soon`}
+                  className="footer-social-link"
                   style={{
                     width:          '36px',
                     height:         '36px',
@@ -140,17 +139,6 @@ export function Footer() {
                     fontFamily:     'var(--font-body)',
                     fontWeight:     600,
                     textDecoration: 'none',
-                    transition:     'background 0.2s, border-color 0.2s',
-                  }}
-                  onMouseEnter={e => {
-                    const el = e.currentTarget as HTMLElement
-                    el.style.background = 'rgba(0,212,255,0.12)'
-                    el.style.borderColor = 'var(--color-cyan)'
-                  }}
-                  onMouseLeave={e => {
-                    const el = e.currentTarget as HTMLElement
-                    el.style.background = 'rgba(0,212,255,0.05)'
-                    el.style.borderColor = 'rgba(0,212,255,0.2)'
                   }}
                 >
                   {social.icon}
@@ -184,7 +172,7 @@ export function Footer() {
           fontSize:   '12px',
           color:      'var(--color-slate-600)',
         }}>
-          © {year} Nivrelo. All rights reserved. Built by the Nivrelo Digital Workforce.
+          Â© {year} Nivrelo. All rights reserved. Built by the Nivrelo Digital Workforce.
         </p>
         <div style={{ display: 'flex', gap: '24px' }}>
           {[
@@ -195,15 +183,13 @@ export function Footer() {
             <Link
               key={link.href}
               href={link.href}
+              className="footer-bottom-link"
               style={{
                 fontFamily:     'var(--font-body)',
                 fontSize:       '12px',
                 color:          'var(--color-slate-600)',
                 textDecoration: 'none',
-                transition:     'color 0.2s',
               }}
-              onMouseEnter={e => (e.currentTarget.style.color = 'var(--color-cyan)')}
-              onMouseLeave={e => (e.currentTarget.style.color = 'var(--color-slate-600)')}
             >
               {link.label}
             </Link>
@@ -211,7 +197,7 @@ export function Footer() {
         </div>
       </div>
 
-      
     </footer>
   )
 }
+
