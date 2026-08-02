@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from 'next'
-import { Syne, Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google'
+import { Syne, Inter, Space_Grotesk, JetBrains_Mono, Manrope } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/react'
 import { Navigation } from '@/components/nav/Navigation'
 import { Footer } from '@/components/footer/Footer'
+import { StarField } from '@/components/StarField'
 import './globals.css'
 
 // ── FONTS ─────────────────────────────────────────────────────────────────────
@@ -10,6 +11,13 @@ const syne = Syne({
   subsets:  ['latin'],
   weight:   ['700', '800'],
   variable: '--font-syne',
+  display:  'swap',
+})
+
+const manrope = Manrope({
+  subsets:  ['latin'],
+  weight:   ['700', '800'],
+  variable: '--font-manrope',
   display:  'swap',
 })
 
@@ -89,30 +97,35 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en-GB"
-      className={`${syne.variable} ${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+      className={`${syne.variable} ${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} ${manrope.variable}`}
     >
       <body>
-        <a
-          href="#main-content"
-          style={{
-            position:   'absolute',
-            left:       '-9999px',
-            top:        'auto',
-            width:      '1px',
-            height:     '1px',
-            overflow:   'hidden',
-          }}
-        >
-          Skip to main content
-        </a>
+        <StarField />
 
-        <Navigation />
+        <div className="relative z-10">
+          <a
+            href="#main-content"
+            style={{
+              position:   'absolute',
+              left:       '-9999px',
+              top:        'auto',
+              width:      '1px',
+              height:     '1px',
+              overflow:   'hidden',
+            }}
+          >
+            Skip to main content
+          </a>
 
-        <main id="main-content">
-          {children}
-        </main>
+          <Navigation />
 
-        <Footer />
+          <main id="main-content">
+            {children}
+          </main>
+
+          <Footer />
+        </div>
+
         <Analytics />
       </body>
     </html>

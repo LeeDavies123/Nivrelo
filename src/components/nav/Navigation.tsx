@@ -43,11 +43,11 @@ export function Navigation() {
           justifyContent:  'space-between',
           padding:         '0 48px',
           background:      scrolled
-            ? 'rgba(10,15,30,0.98)'
-            : 'rgba(10,15,30,0.85)',
+            ? 'rgba(8,9,10,0.98)'
+            : 'rgba(8,9,10,0.85)',
           backdropFilter:  'blur(16px)',
           WebkitBackdropFilter: 'blur(16px)',
-          borderBottom:    '1px solid rgba(0,212,255,0.12)',
+          borderBottom:    '1px solid rgba(255,255,255,0.08)',
           transition:      'background 0.3s ease',
         }}
         role="navigation"
@@ -112,7 +112,7 @@ export function Navigation() {
 
         {/* CTA + mobile hamburger */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <Link href="/assessment" className="btn-primary" style={{ fontSize: '14px', padding: '10px 20px' }}>
+          <Link href="/free-assessment" className="btn-primary" style={{ fontSize: '14px', padding: '10px 20px' }}>
             Free Assessment
           </Link>
 
@@ -148,7 +148,7 @@ export function Navigation() {
             position:   'fixed',
             inset:      0,
             zIndex:     99,
-            background: 'var(--color-space-black)',
+            background: 'var(--surface-0)',
             display:    'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -179,7 +179,7 @@ export function Navigation() {
             </Link>
           ))}
           <Link
-            href="/assessment"
+            href="/free-assessment"
             onClick={() => setMenuOpen(false)}
             className="btn-primary"
             style={{ fontSize: '16px', marginTop: '16px' }}
