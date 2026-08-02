@@ -5,27 +5,27 @@ const footerLinks = {
   platform: [
     { label: 'The Digital Workforce', href: '/workforce' },
     { label: 'How It Works',          href: '/how-it-works' },
-    { label: 'Free Assessment',       href: '/assessment' },
+    { label: 'Free Assessment',       href: '/free-assessment' },
     { label: 'Discovery Audit',       href: '/audit' },
   ],
   services: [
-    { label: 'Foundation Workforce',  href: '/services#foundation' },
-    { label: 'Operational Workforce', href: '/services#operational' },
-    { label: 'Full Digital Workforce',href: '/services#enterprise' },
+    { label: 'Foundation Workforce',  href: '/pricing#foundation' },
+    { label: 'Operational Workforce', href: '/pricing#operational' },
+    { label: 'Full Digital Workforce',href: '/pricing#full' },
     { label: 'Get a Proposal',        href: '/contact' },
   ],
   company: [
     { label: 'About Nivrelo',  href: '/about' },
     { label: 'Resources',    href: '/resources' },
     { label: 'Contact',      href: '/contact' },
-    { label: 'Privacy Policy', href: '/legal/privacy' },
+    { label: 'Privacy Policy', href: '/privacy-policy' },
   ],
 }
 
 const socialLinks = [
   { label: 'LinkedIn', href: '#', icon: 'in' },
   { label: 'X',        href: '#', icon: 'X' },
-  { label: 'YouTube',  href: '#', icon: 'â–¶' },
+  { label: 'YouTube',  href: '#', icon: '▶' },
 ]
 
 function FooterCol({ title, links }: { title: string; links: { label: string; href: string }[] }) {
@@ -74,7 +74,7 @@ export function Footer() {
       {/* Main footer grid */}
       <div
         style={{
-          background: 'var(--color-space-black)',
+          background: 'var(--surface-0-veil)',
           padding:    '64px 48px 48px',
         }}
       >
@@ -129,12 +129,12 @@ export function Footer() {
                     width:          '36px',
                     height:         '36px',
                     borderRadius:   '8px',
-                    border:         '1px solid rgba(0,212,255,0.2)',
-                    background:     'rgba(0,212,255,0.05)',
+                    border:         '1px solid var(--accent-border)',
+                    background:     'var(--accent-soft)',
                     display:        'flex',
                     alignItems:     'center',
                     justifyContent: 'center',
-                    color:          'var(--color-cyan)',
+                    color:          'var(--accent)',
                     fontSize:       '13px',
                     fontFamily:     'var(--font-body)',
                     fontWeight:     600,
@@ -156,8 +156,8 @@ export function Footer() {
       {/* Footer bottom bar */}
       <div
         style={{
-          background:   'var(--color-space-black)',
-          borderTop:    '1px solid rgba(255,255,255,0.05)',
+          background:   'var(--surface-0-veil)',
+          borderTop:    '1px solid var(--border-subtle)',
           padding:      '20px 48px',
           display:      'flex',
           alignItems:   'center',
@@ -172,11 +172,11 @@ export function Footer() {
           fontSize:   '12px',
           color:      'var(--color-slate-600)',
         }}>
-          Â© {year} Nivrelo. All rights reserved. Built by the Nivrelo Digital Workforce.
+          © {year} Nivrelo. All rights reserved. Built by the Nivrelo Digital Workforce.
         </p>
         <div style={{ display: 'flex', gap: '24px' }}>
           {[
-            { label: 'Privacy Policy', href: '/legal/privacy' },
+            { label: 'Privacy Policy', href: '/privacy-policy' },
             { label: 'Terms of Service', href: '/legal/terms' },
             { label: 'Cookie Policy', href: '/legal/cookies' },
           ].map(link => (

@@ -23,10 +23,11 @@ const config: Config = {
         },
       },
       fontFamily: {
-        syne:  ['var(--font-syne)', 'sans-serif'],
-        inter: ['var(--font-inter)', 'sans-serif'],
-        space: ['var(--font-space-grotesk)', 'sans-serif'],
-        mono:  ['var(--font-mono)', 'monospace'],
+        syne:    ['var(--font-syne)', 'sans-serif'],
+        inter:   ['var(--font-inter)', 'sans-serif'],
+        space:   ['var(--font-space-grotesk)', 'sans-serif'],
+        mono:    ['var(--font-mono)', 'monospace'],
+        manrope: ['var(--font-manrope)', 'sans-serif'],
       },
       backgroundImage: {
         'gradient-cyan-purple': 'linear-gradient(135deg, #00D4FF 0%, #9F67FF 100%)',
